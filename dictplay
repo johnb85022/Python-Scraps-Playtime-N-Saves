@@ -1,0 +1,50 @@
+
+Data set is json, get user input add stuff save it 
+import json
+import pprint
+
+print("Colecting the CS numbers...")
+id = input("MM.DD : ")
+print(f"id , {id}")
+rfm_win = input("RMF_WIN : ")
+pending_win = input("PEN_WIN : ")
+
+
+try:
+    with open('data.json', 'r') as file:
+        data = json.load(file)
+    print("JSON data loaded successfully:")
+
+    print(type(data))
+
+    keys_view = data.keys()
+    print(keys_view)
+
+    for my_key in data.keys():
+       print(my_key)
+
+    for my_key, my_value in data.items():
+       print(f"Key: {my_key}, Value: {my_value}")    
+
+    pprint.pprint(data,sort_dicts=True)
+
+    pprint.pp(data)
+
+
+except FileNotFoundError:
+    print("Error: The file 'data.json' was not found.")
+except json.JSONDecodeError:
+    print("Error: Failed to decode JSON from the file. Check for malformed JSON.")
+
+{
+   "10.31": { 
+	"id": 1, 
+	"RFM_Windows": 500,
+	"Pedning_Windows": 777
+    },
+    "11.03": {
+	"id": 2,
+	"RFM_Windows": 500,
+	"Pedning_Windows": 777
+   }
+}
